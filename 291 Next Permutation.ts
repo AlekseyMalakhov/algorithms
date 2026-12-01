@@ -1,0 +1,110 @@
+/*
+A permutation of an array of integers is an arrangement of its members into a sequence or linear order.
+
+    For example, for arr = [1, 2, 3], the following are all the permutations of arr: [1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1].
+
+The next permutation of an array of integers is the next lexicographically greater permutation of its integer. More formally, if all the permutations of the array are sorted in one container according to their lexicographical order, then the next permutation of that array is the permutation that follows it in the sorted container. If such arrangement is not possible, the array must be rearranged as the lowest possible order (i.e., sorted in ascending order).
+
+Examples:
+
+    The next permutation of arr = [1, 2, 3] is [1, 3, 2].
+    The next permutation of arr = [2, 3, 1] is [3, 1, 2].
+    The next permutation of arr = [3, 2, 1] is [1, 2, 3] because [3, 2, 1] does not have a lexicographical larger rearrangement.
+
+Given an array of integers nums, find the next permutation of nums.
+
+The replacement must be in place and use only constant extra memory.
+
+ 
+
+Example 1:
+
+Input:const nums: number[] = [1, 2, 3];
+Output: [1,3,2]
+
+Example 2:
+
+Input:const nums: number[] = [3, 2, 1];
+Output: [1,2,3]
+
+Example 3:
+
+Input:const nums: number[] = [1, 1, 5];
+Output: [1,5,1]
+
+ 
+
+Constraints:
+
+    1 <= nums.length <= 100
+    0 <= nums[i] <= 100
+
+*/
+
+const nextPermutation = (nums: number[]): void => {
+    /*
+    try to find all possible permutations which consists
+
+    let's say we have 1 2 3 4 digits. Which permutations we can make
+    out of this digits such so no digit is used more then ones
+
+    It looks like every digit should once be on every position at least once
+    And when we put this digit on this position we can't use it already
+    It looks like on every next position we get less and less digits.
+
+    So it's something like the reversed for loop
+    On the top loop we have only one digit
+    on the second loop we have 2
+    on the third 3 ets
+
+
+    
+    1234
+    1243
+    1324
+    1342
+    1423
+    1432
+
+    2134
+    2143
+    2341
+    2314
+    2413
+    2431
+
+    3124
+    3142
+    3214
+    3241
+    3421
+    3412
+
+    4132
+    4123
+    4231
+    4213
+    4312
+    4321
+
+    It looks like a tree-like structure! Let's create a tree and work with it!
+    In every position every digit stays 6 times ((4-1) * 2)
+
+    */
+
+    const arr: string[][] = [];
+
+    for (let i = 0; i < nums.length; i++) {
+        arr.push([]);
+    }
+
+    console.log(arr);
+
+    let p = 0;
+
+    // while (p < nums.length) {
+    //     for (let i = p; i < )
+    // }
+};
+
+nextPermutation([1, 2, 3, 4]);
