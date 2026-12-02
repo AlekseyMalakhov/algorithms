@@ -199,7 +199,7 @@ const nextPermutation = (nums: number[]): void => {
             },
         },
     };
-    console.log("🚀 ~ nextPermutation ~ obj:", JSON.stringify(example, null, 2));
+    // console.log("🚀 ~ nextPermutation ~ obj:", JSON.stringify(example, null, 2));
 
     const makeStructure = (arr: any[]) => {
         const obj: Record<string, any> = {};
@@ -221,29 +221,29 @@ const nextPermutation = (nums: number[]): void => {
 
     const tree = makeStructure(nums);
 
-    const routes: number[] = [];
-    const makeList = (arr: any[], route: number[]) => {
-        const obj: Record<string, any> = {};
+    const makeList = (arr: any[], route: number[], routes: number[]): number[] => {
         for (let i = 0; i < arr.length; i++) {
             const n = arr[i];
             if (n !== null) {
                 const newArr = [...arr];
+                // remove used digit from array
                 newArr[i] = null;
                 const newRoute = [...route];
+                // add removed digit to the route array
                 newRoute.push(arr[i]);
-                obj[n] = makeList(newArr, newRoute);
+                routes = makeList(newArr, newRoute, routes);
             }
         }
 
-        if (Object.keys(obj).length === 0) {
+        if (arr.every((item) => item === null)) {
+            // if all digits has been used - create a number
             routes.push(Number(route.join("")));
-            return null;
         }
 
-        return obj;
+        return routes;
     };
 
-    makeList(nums, []);
+    const routes = makeList(nums, [], []);
     routes.sort((a, b) => a - b);
 
     console.log("-------------------------------------------");
