@@ -92,7 +92,7 @@ const nextPermutation = (nums: number[]): void => {
 
 
     */
-
+    /*
     const example = {
         "1": {
             "2": {
@@ -237,13 +237,39 @@ const nextPermutation = (nums: number[]): void => {
 
     console.log("-------------------------------------------");
     console.log("🚀 ~ nextPermutation ~ routes:", routes);
-    // console.log(JSON.stringify(tree, null, 2));
+    */
+    // [ 123, 132, 213, 231, 312, 321 ]
+    // [ 1234, 1243, 1324, 1342, 1423, 1432, 2134, 2143, 2314, 2341, 2413, 2431, 3124, 3142, 3214, 3241, 3412, 3421, 4123, 4132, 4213, 4231, 4312, 4321]
 
-    // let p = 0;
+    for (let i = nums.length - 1; i >= 0; i--) {
+        console.log(nums[i]);
+        const next = i - 1;
+        if (next >= 0) {
+            console.log("🚀 ~ nextPermutation ~ next:", next);
+            if (nums[next] < nums[i]) {
+                console.log("next digit is " + nums[next] + " we need to make it larger");
+                console.log("now i is " + i);
+                // i is the end of the tail - we need to make the next digit larger
+                // for this we will use the smalles from the available in the tail
+                let smallestIndex = 0;
+                for (let j = nums.length - 1; j >= i; j--) {
+                    if (nums[j] < nums[next] && nums[j] < nums[smallestIndex]) {
+                        smallestIndex = j;
+                    }
+                }
+                console.log("the smallest index is " + smallestIndex);
+                // now we know the smallest index to use
+                const temp = nums[next];
+                console.log("🚀 ~ nextPermutation ~ temp:", temp);
+                nums[next] = nums[smallestIndex];
+                nums[smallestIndex] = temp;
 
-    // while (p < nums.length) {
-    //     for (let i = p; i < )
-    // }
+                break;
+            }
+        }
+    }
+
+    console.log(nums);
 };
 
-nextPermutation([3, 2, 1]);
+nextPermutation([1, 2, 4, 3]);
