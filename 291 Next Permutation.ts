@@ -201,26 +201,6 @@ const nextPermutation = (nums: number[]): void => {
     };
     // console.log("🚀 ~ nextPermutation ~ obj:", JSON.stringify(example, null, 2));
 
-    const makeStructure = (arr: any[]) => {
-        const obj: Record<string, any> = {};
-        for (let i = 0; i < arr.length; i++) {
-            const n = arr[i];
-            if (n !== null) {
-                const newArr = [...arr];
-                newArr[i] = null;
-                obj[n] = makeStructure(newArr);
-            }
-        }
-
-        if (Object.keys(obj).length === 0) {
-            return null;
-        }
-
-        return obj;
-    };
-
-    const tree = makeStructure(nums);
-
     const makeList = (arr: any[], route: number[], routes: number[]): number[] => {
         for (let i = 0; i < arr.length; i++) {
             const n = arr[i];
@@ -231,7 +211,7 @@ const nextPermutation = (nums: number[]): void => {
                 const newRoute = [...route];
                 // add removed digit to the route array
                 newRoute.push(arr[i]);
-                routes = makeList(newArr, newRoute, routes);
+                routes = makeList(newArr, newRoute, [...routes]);
             }
         }
 
@@ -243,8 +223,17 @@ const nextPermutation = (nums: number[]): void => {
         return routes;
     };
 
-    const routes = makeList(nums, [], []);
+    const r = makeList(nums, [], []);
+    const set = new Set(r);
+    const routes = Array.from(set);
+
+    // remove dublicates if any
     routes.sort((a, b) => a - b);
+
+    const index = routes.indexOf(Number(nums.join("")));
+    console.log("🚀 ~ nextPermutation ~ index:", index);
+
+    console.log(routes[index + 1] ?? routes[0]);
 
     console.log("-------------------------------------------");
     console.log("🚀 ~ nextPermutation ~ routes:", routes);
@@ -257,4 +246,4 @@ const nextPermutation = (nums: number[]): void => {
     // }
 };
 
-nextPermutation([1, 2, 3, 4]);
+nextPermutation([3, 2, 1]);
