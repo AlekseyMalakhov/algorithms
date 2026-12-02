@@ -90,17 +90,141 @@ const nextPermutation = (nums: number[]): void => {
     It looks like a tree-like structure! Let's create a tree and work with it!
     In every position every digit stays 6 times ((4-1) * 2)
 
+
     */
 
-    const arr: string[][] = [];
+    const example = {
+        "1": {
+            "2": {
+                "3": {
+                    "4": null,
+                },
+                "4": {
+                    "3": null,
+                },
+            },
+            "3": {
+                "2": {
+                    "4": null,
+                },
+                "4": {
+                    "2": null,
+                },
+            },
+            "4": {
+                "2": {
+                    "3": null,
+                },
+                "3": {
+                    "2": null,
+                },
+            },
+        },
+        "2": {
+            "1": {
+                "3": {
+                    "4": null,
+                },
+                "4": {
+                    "3": null,
+                },
+            },
+            "3": {
+                "1": {
+                    "4": null,
+                },
+                "4": {
+                    "1": null,
+                },
+            },
+            "4": {
+                "1": {
+                    "3": null,
+                },
+                "3": {
+                    "1": null,
+                },
+            },
+        },
+        "3": {
+            "1": {
+                "2": {
+                    "4": null,
+                },
+                "4": {
+                    "2": null,
+                },
+            },
+            "2": {
+                "1": {
+                    "4": null,
+                },
+                "4": {
+                    "1": null,
+                },
+            },
+            "4": {
+                "1": {
+                    "2": null,
+                },
+                "2": {
+                    "1": null,
+                },
+            },
+        },
+        "4": {
+            "1": {
+                "2": {
+                    "3": null,
+                },
+                "3": {
+                    "2": null,
+                },
+            },
+            "2": {
+                "1": {
+                    "3": null,
+                },
+                "3": {
+                    "1": null,
+                },
+            },
+            "3": {
+                "1": {
+                    "2": null,
+                },
+                "2": {
+                    "1": null,
+                },
+            },
+        },
+    };
+    console.log("🚀 ~ nextPermutation ~ obj:", JSON.stringify(example, null, 2));
 
-    for (let i = 0; i < nums.length; i++) {
-        arr.push([]);
-    }
+    const makeStructure = (arr: any[]) => {
+        const obj: Record<string, any> = {};
+        for (let i = 0; i < arr.length; i++) {
+            const n = arr[i];
+            if (n !== null) {
+                const newArr = [...arr];
+                newArr[i] = null;
+                obj[n] = makeStructure(newArr);
+            }
+        }
 
-    console.log(arr);
+        if (Object.keys(obj).length === 0) {
+            return null;
+        }
 
-    let p = 0;
+        return obj;
+    };
+
+    const tree = makeStructure(nums);
+
+    console.log("-------------------------------------------");
+    console.log(JSON.stringify(tree, null, 2));
+
+    // let p = 0;
 
     // while (p < nums.length) {
     //     for (let i = p; i < )
