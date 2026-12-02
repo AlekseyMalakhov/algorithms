@@ -270,6 +270,12 @@ const nextPermutation = (nums: number[]): void => {
     }
 
     console.log(nums);
+    /*
+    Scan from the right. How long is the tail that is already the largest arrangement of its own values (each element is less than or equal to the one before it)?
+The element just left of that tail is the one that has to grow. Which value inside the tail is the smallest one that is still strictly larger than it?
+After that increase, the tail must become the smallest arrangement of whatever remains. The tail is already sorted one way. What one operation flips it the other way?
+    
+    */
 };
 
 nextPermutation([1, 2, 4, 3]);
