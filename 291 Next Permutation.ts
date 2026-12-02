@@ -221,8 +221,34 @@ const nextPermutation = (nums: number[]): void => {
 
     const tree = makeStructure(nums);
 
+    const routes: number[] = [];
+    const makeList = (arr: any[], route: number[]) => {
+        const obj: Record<string, any> = {};
+        for (let i = 0; i < arr.length; i++) {
+            const n = arr[i];
+            if (n !== null) {
+                const newArr = [...arr];
+                newArr[i] = null;
+                const newRoute = [...route];
+                newRoute.push(arr[i]);
+                obj[n] = makeList(newArr, newRoute);
+            }
+        }
+
+        if (Object.keys(obj).length === 0) {
+            routes.push(Number(route.join("")));
+            return null;
+        }
+
+        return obj;
+    };
+
+    makeList(nums, []);
+    routes.sort((a, b) => a - b);
+
     console.log("-------------------------------------------");
-    console.log(JSON.stringify(tree, null, 2));
+    console.log("🚀 ~ nextPermutation ~ routes:", routes);
+    // console.log(JSON.stringify(tree, null, 2));
 
     // let p = 0;
 
