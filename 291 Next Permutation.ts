@@ -241,41 +241,80 @@ const nextPermutation = (nums: number[]): void => {
     // [ 123, 132, 213, 231, 312, 321 ]
     // [ 1234, 1243, 1324, 1342, 1423, 1432, 2134, 2143, 2314, 2341, 2413, 2431, 3124, 3142, 3214, 3241, 3412, 3421, 4123, 4132, 4213, 4231, 4312, 4321]
 
+    // 1243 -> 1324
+
     for (let i = nums.length - 1; i >= 0; i--) {
-        console.log(nums[i]);
+        //console.log(nums[i]);
         const next = i - 1;
+
         if (next >= 0) {
-            console.log("🚀 ~ nextPermutation ~ next:", next);
+            // console.log("🚀 ~ nextPermutation ~ next:", next);
             if (nums[next] < nums[i]) {
-                console.log("next digit is " + nums[next] + " we need to make it larger");
-                console.log("now i is " + i);
+                // console.log("next digit is " + nums[next] + " we need to make it larger");
+                // console.log("now i is " + i);
                 // i is the end of the tail - we need to make the next digit larger
-                // for this we will use the smalles from the available in the tail
-                let smallestIndex = 0;
-                for (let j = nums.length - 1; j >= i; j--) {
-                    if (nums[j] < nums[next] && nums[j] < nums[smallestIndex]) {
+                // for this we will use the smallest from the available in the tail
+                // console.log("the smallest index is " + smallestIndex);
+                // now we know the smallest index to use
+                let smallestIndex = i;
+                for (let j = i; j < nums.length; j++) {
+                    //console.log("check " + nums[j]);
+                    //console.log("🚀 ~ smallest number:", nums[smallestIndex]);
+
+                    if (nums[j] < nums[smallestIndex] && nums[j] > nums[next]) {
+                        // console.log("update the smallest number to " + nums[j]);
                         smallestIndex = j;
                     }
                 }
-                console.log("the smallest index is " + smallestIndex);
-                // now we know the smallest index to use
+
                 const temp = nums[next];
-                console.log("🚀 ~ nextPermutation ~ temp:", temp);
+                // console.log("🚀 ~ nextPermutation ~ temp:", temp);
                 nums[next] = nums[smallestIndex];
                 nums[smallestIndex] = temp;
 
+                // console.log(nums);
+
+                // next we need to flip array in tail in different direction to make it ascending
+                // check if it is already ascending ind if it is not - flip it
+                let k = i + 1;
+
+                while (k < nums.length && nums[k] === nums[i]) {
+                    // skip repeating values
+                    k++;
+                }
+
+                if (k < nums.length && nums[i] > nums[k]) {
+                    // if descending - reverse
+                    let left = i;
+                    let right = nums.length - 1;
+
+                    // console.log("now i is " + i);
+
+                    while (left < right) {
+                        const temp = nums[left];
+                        nums[left] = nums[right];
+                        nums[right] = temp;
+                        left++;
+                        right--;
+                    }
+                }
+
                 break;
             }
+        } else {
+            nums.sort((a, b) => a - b);
         }
     }
 
     console.log(nums);
+
     /*
     Scan from the right. How long is the tail that is already the largest arrangement of its own values (each element is less than or equal to the one before it)?
-The element just left of that tail is the one that has to grow. Which value inside the tail is the smallest one that is still strictly larger than it?
-After that increase, the tail must become the smallest arrangement of whatever remains. The tail is already sorted one way. What one operation flips it the other way?
-    
+    The element just left of that tail is the one that has to grow. Which value inside the tail is the smallest one that is still strictly larger than it?
+    After that increase, the tail must become the smallest arrangement of whatever remains. The tail is already sorted one way. What one operation flips it the other way?
     */
 };
 
-nextPermutation([1, 2, 4, 3]);
+nextPermutation([2, 1, 2, 2, 2, 2, 2, 1]);
+
+// 2, 3, 3, 3, 1
