@@ -50,115 +50,86 @@ Constraints:
 */
 
 const removeDuplicates = (nums: number[]) => {
-    if (nums.length !== 1) {
-        let prev;
-        let reps = 0;
+    if (nums.length === 1) {
+        return 1;
+    }
 
-        for (let i = 0; i < nums.length; i++) {
-            // console.log("i = " + i);
-            if (i == 0) {
+    let prev;
+    let reps = 0;
+    let maxLength = nums.length;
+
+    for (let i = 0; i < nums.length; i++) {
+        if (i === maxLength) {
+            break;
+        }
+        if (i == 0) {
+            prev = nums[i];
+            reps = 1;
+        } else {
+            if (nums[i] === prev) {
+                // if the same as previous
+                if (reps === 2) {
+                    // search for next no repetitive
+                    let k = i;
+                    while (nums[k] === nums[i]) {
+                        k++;
+                    }
+
+                    // move all starting from k to the i
+                    let n = i;
+                    while (k < nums.length) {
+                        const temp = nums[n];
+                        nums[n] = nums[k];
+                        nums[k] = temp;
+                        k++;
+                        n++;
+                    }
+
+                    i--;
+                    maxLength--;
+                } else {
+                    reps++;
+                }
+            } else {
                 prev = nums[i];
                 reps = 1;
-            } else {
-                if (nums[i] === prev) {
-                    // console.log("nums[i] === prev");
-                    // if the same as previous
-                    if (reps === 2) {
-                        // console.log("reps = 2");
-                        // search for next no repetitive
-
-                        let k = i;
-                        while (nums[k] === nums[i]) {
-                            k++;
-                        }
-
-                        // console.log("k " + k);
-                        // console.log("nums[k] = " + nums[k]);
-
-                        // move all starting from k to the i
-
-                        let n = i;
-                        while (k < nums.length) {
-                            const temp = nums[n];
-                            nums[n] = nums[k];
-                            nums[k] = temp;
-                            k++;
-                            n++;
-                        }
-
-                        // console.log("after while");
-                        // console.log(JSON.stringify(nums));
-                    } else {
-                        reps++;
-                        // console.log("🚀 ~ prev end:", prev);
-                        // console.log("🚀 ~ reps end:", reps);
-                    }
-                } else {
-                    prev = nums[i];
-                    reps = 1;
-                    // console.log("🚀 ~ prev end:", prev);
-                    // console.log("🚀 ~ reps end:", reps);
-                }
             }
-        }
-
-        // console.log(JSON.stringify(nums));
-
-        // calculate effective length
-        // calculate first down
-        let firstDown = 0;
-
-        for (let i = 0; i < nums.length; i++) {
-            if (nums[i] > nums[i + 1]) {
-                firstDown = i;
-                break;
-            }
-        }
-
-        let firstThree = 0;
-
-        let previous;
-        let repetition = 0;
-        for (let i = 0; i < nums.length; i++) {
-            if (i === 0) {
-                previous = nums[i];
-                repetition = 1;
-            } else {
-                if (repetition > 2) {
-                    firstThree = i - 1;
-                    break;
-                }
-                if (nums[i] === previous) {
-                    repetition++;
-                } else {
-                    previous = nums[i];
-                    repetition = 1;
-                }
-            }
-        }
-
-        console.log("🚀 ~ firstDown:", firstDown + 1);
-
-        console.log("🚀 ~ firstThree:", firstThree);
-
-        if (firstDown !== 0 && firstThree !== 0) {
-            return Math.min(firstDown + 1, firstThree);
-        }
-
-        if (firstThree === 0 && firstDown === 0) {
-            return 2;
-        }
-
-        if (firstThree === 0) {
-            return firstDown + 1;
-        }
-
-        if (firstDown === 0) {
-            return firstThree;
         }
     }
 
-    return 1;
+    // calculate effective length
+    let repValue = nums[0];
+    let repets = 1;
+    let length = 1;
+    for (let i = 1; i < nums.length; i++) {
+        length++;
+        if (nums[i] !== repValue) {
+            repValue = nums[i];
+            repets = 1;
+        } else {
+            repets++;
+            // if 3 reps
+            if (repets === 3) {
+                length = i;
+                break;
+            }
+        }
+        // if down
+        if (nums[i] > nums[i + 1]) {
+            length = i + 1;
+            break;
+        }
+    }
+
+    return length;
 };
 
-console.log(removeDuplicates([1, 2, 2]));
+console.log(removeDuplicates([1, 1, 1, 1, 1, 1, 2, 2, 3]));
+console.log(removeDuplicates([0, 0, 1, 1, 1, 1, 2, 3, 3]));
+console.log(removeDuplicates([1, 1]));
+console.log(removeDuplicates([1, 1, 1]));
+
+console.log(removeDuplicates([1, 1, 1, 2, 2, 2, 3, 3]));
+
+// [1, 1, 2, 2, 3, 1, 1, 1, 1]
+// [0, 0, 1, 1, 2, 3, 3, 1, 1]
