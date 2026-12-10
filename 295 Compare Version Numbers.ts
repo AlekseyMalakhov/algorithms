@@ -52,6 +52,32 @@ Constraints:
 
 */
 
-function compareVersion(version1: string, version2: string): number {}
+function compareVersion(version1: string, version2: string): number {
+    if (version1 === version2) {
+        return 0;
+    }
 
-.
+    const arr1 = version1.split(".").map((item) => Number(item));
+    const arr2 = version2.split(".").map((item) => Number(item));
+
+    const maxLength = Math.max(arr1.length, arr2.length);
+
+    for (let i = 0; i < maxLength; i++) {
+        const digit1 = arr1[i] ?? 0;
+        const digit2 = arr2[i] ?? 0;
+
+        if (digit1 < digit2) {
+            return -1;
+        }
+        if (digit1 > digit2) {
+            return 1;
+        }
+    }
+
+    return 0;
+}
+
+console.log(compareVersion("1.2", "1.10"));
+console.log(compareVersion("1.01", "1.001"));
+console.log(compareVersion("1.0", "1.0.0.0"));
+console.log(compareVersion("1.0.1", "1"));
