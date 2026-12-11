@@ -202,17 +202,148 @@ const findRadius = (houses: number[], heaters: number[]) => {
         7
       6     10
 
-    If it is the first case - then we can check the distance only to the second heater
+    If it is the first case - then we can check the distance only to the 6 heater
     If it is the second case - then we should check the distance to 2 heaters (6 and 10)
 
+    Ok, now let's create an example and try to go along it
+
+    4        7    9               17
+         6               12
 
 
+    We start from the hs4 and ht6
+    The first house 4 always has the connection to the first heater regardless where it stays
 
+    so the first radius is r = 4-6=2
 
-     
+    Next we take the house 7, because it will always has connection to the first heater
+    regardless where it is situated
+
+    r=7-6=1
+
+    The house 7 have connection to the second heater as well
+    r=7-12=5
+
+    But it will use only the heater 6 because it is closer
+
+    so for house 4 we have radius 2
+    for house 7 we have radius 1
+
+    Let's go further - house 9
+    r1 = 9-6=3
+    r2 = 9-12=3
+    select 3
+
+    house 17
+    r1=17-12=5
+    r2 - undefined
+
+    Now let's get all radiuses and select the maximum
+    2 1 3 5
+    select 5     
     */
+
+    let r = 0;
+    let ht1 = 0;
+    let ht2 = 0;
+    for (let i = 0; i < houses.length; i++) {
+        console.log("new house[i] = " + houses[i]);
+        if (ht1 === 0 && ht2 === 0) {
+            console.log("first check");
+            // first check
+
+            if (houses[i] <= heaters[ht1]) {
+                console.log("this house is on the left of the 1st heater");
+                // if house is on the left of the first heater
+                const r1 = Math.abs(houses[i] - heaters[ht1]);
+                if (r1 > r) {
+                    r = r1;
+                }
+            } else {
+                // if house is on the right side of the first heater, then
+                // we should consider the second heater as well
+                // this is the first steps in heater so the second heater is not
+                // selected yet. let's select the second heater
+                console.log("new heater");
+                if (ht2 < heaters.length - 1) {
+                    ht2++;
+                }
+                console.log("heater 2 - " + heaters[ht2]);
+                if (heaters[ht2] && houses[i] >= heaters[ht1] && houses[i] < heaters[ht2]) {
+                    console.log("this house is between heaters - start");
+                    // we have 2 heaters for this house - check them
+                    const r1 = Math.abs(houses[i] - heaters[ht1]);
+                    const r2 = Math.abs(houses[i] - heaters[ht2]);
+                    const connectedR = Math.min(r1, r2);
+                    if (connectedR > r) {
+                        r = connectedR;
+                    }
+                } else {
+                    // we don't have the second heater - check only the first one
+                    console.log("no second heater - start");
+                    const r1 = Math.abs(houses[i] - heaters[ht1]);
+                    if (r1 > r) {
+                        r = r1;
+                    }
+                }
+            }
+        }
+        // it's not the first step and the house is between the heaters
+        else if (houses[i] >= heaters[ht1] && houses[i] < heaters[ht2]) {
+            console.log("this house is between heaters 2");
+            const r1 = Math.abs(houses[i] - heaters[ht1]);
+            const r2 = Math.abs(houses[i] - heaters[ht2]);
+            const connectedR = Math.min(r1, r2);
+            if (connectedR > r) {
+                r = connectedR;
+            }
+        } else {
+            // if house went out of border - select a next heaters interval
+            console.log("house went out of border");
+            if (ht1 < heaters.length - 1) {
+                ht1++;
+            }
+            if (ht2 < heaters.length - 1) {
+                ht2++;
+            }
+
+            console.log("new heaters");
+            console.log("heater 1 - " + heaters[ht1]);
+            console.log("heater 2 - " + heaters[ht2]);
+
+            if (heaters[ht2] && houses[i] >= heaters[ht1] && houses[i] < heaters[ht2]) {
+                console.log("this house is between heaters 3");
+                // we have 2 heaters for this house - check them
+                const r1 = Math.abs(houses[i] - heaters[ht1]);
+                const r2 = Math.abs(houses[i] - heaters[ht2]);
+                const connectedR = Math.min(r1, r2);
+                if (connectedR > r) {
+                    r = connectedR;
+                }
+            } else {
+                // we don't have the second heater - check only the first one
+                console.log("no second heater - 2");
+                const r1 = Math.abs(houses[i] - heaters[ht1]);
+                if (r1 > r) {
+                    r = r1;
+                }
+            }
+        }
+    }
+
+    return r;
 };
 
-console.log(findRadius([1, 2, 3], [2]));
-console.log(findRadius([1, 2, 3, 4], [1, 4]));
-console.log(findRadius([1, 5], [2]));
+// console.log(findRadius([4, 7, 9, 17], [6, 12]));
+// console.log(findRadius([1, 2, 3], [2]));
+// console.log(findRadius([1, 2, 3, 4], [1, 4]));
+// console.log(findRadius([1, 5], [2]));
+
+console.log(findRadius([1, 1, 1, 1, 1, 1, 999, 999, 999, 999, 999], [499, 500, 501]));
+
+/*
+I think we need another algorithm:
+we select a house and then start to find the closest heater to this house
+the we select the next house and select the closest heater to this house
+
+*/
