@@ -250,7 +250,6 @@ const findRadius = (houses: number[], heaters: number[]) => {
     let ht = 0;
     for (let i = 0; i < houses.length; i++) {
         // let's find a heater closest to this house
-
         let heaterNext = ht + 1;
 
         // radius to the current heater
@@ -259,7 +258,7 @@ const findRadius = (houses: number[], heaters: number[]) => {
         let rnext = Math.abs(houses[i] - heaters[heaterNext]);
 
         // if next heater is closer and it exists - use it for the current house
-        while (rnext < rc && heaters[heaterNext]) {
+        while (rnext <= rc && heaters[heaterNext]) {
             ht = heaterNext;
             heaterNext = ht + 1;
             // radius to the current heater
